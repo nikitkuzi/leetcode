@@ -1,0 +1,20 @@
+class Solution:
+    def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
+        mp = dict()
+        for x, y in reversed(operations):
+            mp[x] = mp.get(y, y)
+        return [mp.get(x, x) for x in nums]
+
+        class Solution:
+    def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
+        pos = defaultdict()
+        for i, num in enumerate(nums):
+            pos[num] = i
+        for old, new in operations:
+            i = pos[old]
+            del pos[old]
+            pos[new] = i
+        res = [0]*len(nums)
+        for k,v in pos.items():
+            res[v] = k
+        return res

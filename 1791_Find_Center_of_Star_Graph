@@ -1,0 +1,17 @@
+class Solution:
+    def findCenter(self, edges: list[list[int]]) -> int:
+        graph = defaultdict(list)
+        n = 0
+        for u,v in edges:
+            graph[u].append(v)
+            graph[v].append(u)
+            n = max(n, u, v)
+        for i in range(1, n+1):
+            if len(graph[i]) == n-1:
+                return i
+
+class Solution:
+    def findCenter(self, edges: list[list[int]]) -> int:
+        first_edge, second_edge=edges[0],edges[1]
+
+        return first_edge[0] if first_edge[0] in second_edge else first_edge[1]
